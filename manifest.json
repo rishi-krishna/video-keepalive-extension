@@ -1,0 +1,31 @@
+﻿{
+  "manifest_version": 3,
+  "name": "Video KeepAlive",
+  "version": "1.1.0",
+  "description": "Attempts to keep learning videos playing when tabs go to background.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["*://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Video KeepAlive"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["injected.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}
